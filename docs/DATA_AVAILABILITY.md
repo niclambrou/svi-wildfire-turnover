@@ -1,0 +1,3 @@
+# Data availability statement
+
+All data used in this study are publicly available. Damaged structure records come from the CAL FIRE Damage Inspection (DINS) database and fire perimeters from the CAL FIRE Fire and Resource Assessment Program (FRAP). Social vulnerability data are from the CDC/ATSDR Social Vulnerability Index (2018 and 2022 releases), and tenure and move-in data are from the U.S. Census Bureau American Community Survey 5-year estimates (2014–2018 and 2018–2022, Table B25038). The code that rebuilds the study sample and computes the turnover measures, together with the derived per-fire data, is available at https://doi.org/[DOI].

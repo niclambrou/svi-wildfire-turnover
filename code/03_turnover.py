@@ -8,9 +8,9 @@ fire footprint as in Step 2.
 Measures
 - relative_retention_pre2000_hh: (householders who moved in before 2000,
   2018-2022 / 2014-2018) divided by the same ratio statewide
-- recent_arrival_share: householders who moved in since the start of each
-  ACS period (2015+ in 2014-2018; 2018+ in 2018-2022); change is reported
-  relative to the statewide change
+- recent_arrival_share: householders who moved in recently (2015 or later in
+  the 2014-2018 data; 2018 or later in the 2018-2022 data); change is
+  reported relative to the statewide change
 - owner_share: owner-occupied share of occupied units
 
 Trajectory: SVI falls if the overall score decreased; a fire "largely

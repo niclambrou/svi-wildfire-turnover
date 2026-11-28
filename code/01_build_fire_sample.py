@@ -6,11 +6,15 @@ Mixed Commercial/Residential) with damage of 25% or more (Major or Destroyed)
 in the CAL FIRE Damage Inspection (DINS) database, summed by incident;
 fires with 10 or more such structures are kept.
 
-The Ranch and River fires (shared incident number) are treated as the
-Mendocino Complex, and the two August Complex records are merged, which
-yields 59 fires. Perimeters come from the CAL FIRE FRAP historic perimeter
-layer. The 2021 Cache Fire has no FRAP perimeter, so its footprint is a
-200 m buffer around the convex hull of its damaged structures.
+Structures are counted by incident number and fire name. The Ranch and
+River fires (shared incident number) are treated as the Mendocino Complex,
+and the four August Complex records (filed under incident numbers from
+three units) are merged, which yields 59 fires.
+Perimeters come from the CAL FIRE FRAP historic perimeter layer. The BEU
+Lightning Complex footprint combines the River and Carmel fire perimeters,
+because its damage inspection records include homes burned in both. The 2021
+Cache Fire has no FRAP perimeter, so its footprint is a 200 m buffer around
+the convex hull of its damaged structures.
 
 Output: data/derived/fire_footprints.geojson (EPSG:4326)
 """
@@ -34,17 +38,25 @@ stats = [{"statisticType": "count", "onStatisticField": "OBJECTID", "outStatisti
          {"statisticType": "min", "onStatisticField": "INCIDENTSTARTDATE", "outStatisticFieldName": "d"}]
 d = get(DINS, dict(where=where, groupByFieldsForStatistics="INCIDENTNUM,INCIDENTNAME",
                    outStatistics=json.dumps(stats), f="json"))
+recs = pd.DataFrame([f["attributes"] for f in d["features"]])
+recs["INCIDENTNAME"] = recs["INCIDENTNAME"].str.strip()
+# Structures are counted by incident number and fire name. This keeps apart one
+# record set that shares an incident number with a different fire (the 2020
+# Willow Fire, recorded under the 2021 River Fire's number).
 rows = []
-for f in d["features"]:
-    a = f["attributes"]
-    if a["n"] < 10: continue
-    unit, num = a["INCIDENTNUM"].split()[0][2:], a["INCIDENTNUM"].split()[1].lstrip("0")
-    year = datetime.datetime.fromtimestamp(a["d"] / 1000, datetime.timezone.utc).year
-    rows.append(dict(incnum=a["INCIDENTNUM"], name=a["INCIDENTNAME"].strip(), n=a["n"], unit=unit, num=num, year=year))
+for _, r in recs.iterrows():
+    unit, num = r.INCIDENTNUM.split()[0][2:], r.INCIDENTNUM.split()[1].lstrip("0")
+    year = datetime.datetime.fromtimestamp(r.d / 1000, datetime.timezone.utc).year
+    rows.append(dict(incnum=r.INCIDENTNUM, name=r.INCIDENTNAME, n=int(r.n), unit=unit, num=num, year=year))
 df = pd.DataFrame(rows)
-df["fire_id"] = df["incnum"]
+# A record set whose name differs from the main name under its incident number
+# is treated as a separate fire (this separates the Willow records).
+main_name = df.sort_values("n", ascending=False).drop_duplicates("incnum").set_index("incnum")["name"]
+df["fire_id"] = [i if nm == main_name[i] else f"{i} {nm}" for i, nm in zip(df.incnum, df.name)]
 df.loc[df.incnum == "CAMEU 008674", "fire_id"] = "Mendocino Complex"
-df.loc[df.name == "August Complex", "fire_id"] = "August Complex"
+df.loc[df.name == "August Complex", "fire_id"] = "August Complex"   # four incident numbers across units
+# keep fires with 10 or more damaged or destroyed residential structures
+df = df[df.groupby("fire_id")["n"].transform("sum") >= 10]
 
 # 2. Perimeters, 2018-2022
 feats, off = [], 0
@@ -67,11 +79,13 @@ manual = {"North Complex": pick("NORTH COMPLEX", "PNF", 2020),
           "Ranch/River": pick("RANCH", "LNU", 2018) + pick("RIVER", "LNU", 2018),
           "Beckwourth": pick("SUGAR", "PNF", 2021) + pick("DOTTA", "PNF", 2021),
           "Stagecoach": pick("STAGECOACH", "KRN", 2020),
-          "Windy": pick("WINDY", "TIA", 2021)}
+          "Windy": pick("WINDY", "TIA", 2021),
+          # DINS records for the BEU Lightning Complex include homes burned by the Carmel Fire
+          "BEU Lightning Cmplx": pick("RIVER", "BEU", 2020) + pick("CARMEL", "BEU", 2020)}
 
 out = []
 for fid, grp in df.groupby("fire_id"):
-    name = "/".join(grp.name.unique())
+    name = "/".join(sorted(grp.name.unique()))
     idx = []
     for _, r in grp.iterrows():
         m = g.index[(g.inc == r.num) & (g.YEAR_ == r.year)].tolist()

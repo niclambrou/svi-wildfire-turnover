@@ -19,7 +19,9 @@ The code rebuilds the study sample of 59 California wildfires (2018–2022), agg
 
 ## Inclusion rule
 
-Residential structures (single residence, multiple residence, mixed commercial/residential) recorded as Major (25–50%) or Destroyed (>50%) in DINS, summed by incident, for incidents starting between 2018 and 2022. Fires with 10 or more such structures are kept. The Ranch and River fires are treated as the Mendocino Complex and the two August Complex records are merged, which gives 59 fires. The 2021 Cache Fire has no FRAP perimeter; its footprint is a 200 m buffer around the convex hull of its damaged structures.
+Residential structures (single residence, multiple residence, mixed commercial/residential) recorded as Major (25–50%) or Destroyed (>50%) in DINS, for incidents starting between 2018 and 2022, summed by incident number and fire name. Fires with 10 or more such structures are kept. Counting by name as well as number keeps apart eight records of the 2020 Willow Fire that DINS lists under the 2021 River Fire's incident number. The Ranch and River fires are treated as the Mendocino Complex, and the August Complex records, which DINS files under four incident numbers from three units, are merged, which gives 59 fires.
+
+Footprints come from the FRAP perimeters, matched by incident number and year, with complexes assembled from their component fires. The BEU Lightning Complex footprint combines the River and Carmel fire perimeters, because its DINS records include homes burned in both. The 2021 Cache Fire has no FRAP perimeter; its footprint is a 200 m buffer around the convex hull of its damaged structures. In every other fire, at least 88% of the damaged homes fall within 100 m of the footprint (the median is 100%).
 
 ## Methods notes
 
@@ -60,4 +62,4 @@ Code: MIT License (see `LICENSE`). Derived data in `data/derived/`: CC BY 4.0.
 
 ## Citation
 
-Lambrou, N., Zhang, C., Kolden, C., Loukaitou-Sideris, A. (2026). Replication materials for "Masking Community Change: Measuring Long-Term Social Vulnerability Following California Wildfires" (Version 1.0.0) [Data set and code]. Zenodo. https://doi.org/[DOI]
+[Author names]. (2026). Replication materials for "Masking Community Change: Measuring Long-Term Social Vulnerability Following California Wildfires" (Version 1.0.0) [Data set and code]. Zenodo. https://doi.org/[DOI]

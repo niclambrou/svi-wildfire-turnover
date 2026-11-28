@@ -62,4 +62,6 @@ Code: MIT License (see `LICENSE`). Derived data in `data/derived/`: CC BY 4.0.
 
 ## Citation
 
-Lambrou, N., Zhang, C., Kolden, C., Loukaitou-Sideris, A. (2026). Replication materials for "Masking Community Change: Measuring Long-Term Social Vulnerability Following California Wildfires" (Version 1.0.0) [Data set and code]. Zenodo. https://doi.org/[DOI]
+Lambrou, N., Zhang, C., Kolden, C., Loukaitou-Sideris, A. (2026). Replication materials for "Masking Community Change: Measuring Long-Term Social Vulnerability Following California Wildfires" (Version 1.0.3) DOI: 10.5281/zenodo.24615599 
+
+
